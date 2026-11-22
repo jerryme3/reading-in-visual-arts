@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reading Visual Arts - Portfolio</title>
+  <style>
+    :root {
+      --bg-color: #ffedc5;
+      --card-bg: #4c1d95;
+      --card-special-bg: #3b0764;
+      --text-main: #f5f3ff;
+      --text-muted: #ddd6fe;
+      --text-header: #2e1065;
+      --accent-violet: #8b5cf6;
+      --tag-bg: #ddd6fe;
+      --tag-text: #2e1065;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      padding: 3rem 1.5rem;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      max-width: 750px;
+      margin: 0 auto 3.5rem auto;
+    }
+    header h1 {
+      font-size: 2.75rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-header);
+      letter-spacing: -0.02em;
+    }
+    header p { 
+      color: #7c2d12;
+      font-size: 1.05rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 2rem;
+      max-width: 1250px;
+      margin: 0 auto;
+    }
+
+    /* Standard Art Card Styling */
+    .art-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #3b0764;
+      box-shadow: 0 4px 12px rgba(46, 16, 101, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .art-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 8px 24px rgba(46, 16, 101, 0.3);
+    }
+
+    .img-wrapper {
+      overflow: hidden;
+      height: 230px;
+      background: #2e1065;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: zoom-in;
+    }
+
+    .art-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .art-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex-grow: 1;
+    }
+
+    .card-body h3 {
+      font-size: 1.2rem;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .medium-tag {
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--tag-text);
+      background: var(--tag-bg);
+      padding: 0.25rem 0.65rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .card-body p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-top: 0.25rem;
+    }
+
+    /* 15th Special Meta-Piece Card */
+    .special-card {
+      background: var(--card-special-bg);
+      border-color: #2e1065;
+    }
+    .special-card:hover {
+      box-shadow: 0 8px 24px rgba(46, 16, 101, 0.4);
+    }
+    .special-card .medium-tag {
+      background: #a78bfa;
+      color: #2e1065;
+    }
+    .special-preview {
+      height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(139, 92, 246, 0.2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .special-badge {
+      background: #a78bfa;
+      color: #2e1065;
+      padding: 0.6rem 1.2rem;
+      border-radius: 30px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Image Zoom Modal Overlay */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      justify-content: center;
+      align-items: center;
+      cursor: zoom-out;
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-content {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 12px;
+      border: 2px solid var(--accent-violet);
+      object-fit: contain;
+    }
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: var(--text-main);
+      font-size: 2.5rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Jerryme Cyrus San Diego's Art Portfolio</h1>
+  </header>
+
+  <main class="gallery">
+    <div class="art-card">
+      <div class="img-wrapper">
+        <img src="images/artwork1.png" alt="Birding sitting infront of a computer" />
+      </div>
+      <div class="card-body">
+        <h3>01. Confused</h3>
+        <span class="medium-tag">Pixel Art</span>
+        <p>This artwork is crafted in my own made pixel drawing software! This is also the one I used for the introduction ;]</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <div class="img-wrapper">
+        <img src="images/artwork2.png" alt="A bowl of rice" />
+      </div>
+      <div class="card-body">
+        <h3>02. Rice</h3>
+        <span class="medium-tag">Pixel Art</span>
+        <p>An artwork that is also made in my own software. This is one of the first artworks I made in that software! What special is that, this is the first one that I got to transfer onto a .png file!</p>
+      </div>
+    </div>
+
+    <!-- ARTWORK 03 -->
+    <div class="art-card">
+      <div class="img-wrapper">
+        <img src="images/artwork3.png" alt="The software that I referenced above" />
+      </div>
+      <div class="card-body">
+        <h3>03. Jerme's Art Activity</h3>
+        <span class="medium-tag">Software</span>
+        <p>Since I love pixel arts, I decided to make my own software! This is the result! This is not vibe-coded and it purely came from my own logic and knowledge of the language. I love programming.</p>
+      </div>
+    </div>
+
+    <!-- ARTWORK 04 -->
+    <div class="art-card">
+      <div class="img-wrapper">
+        <img src="images/artwork4.jpg" alt="My Table" />
+      </div>
+      <div class="card-body">
+        <h3>04. Daily Life</h3>
+        <span class="medium-tag">Genre\Photography</span>
+        <p>A capture of my table everyday. It is messy, but it has every pieces that explains what I love to do.</p>
+      </div>
+    </div>
+
+    <!-- ARTWORK 05 -->
+    <div class="art-card">
+      <div class="img-wrapper">
+        <img src="images/artwork5.jpg" alt="wawdw" />
+      </div>
+      <div class="card-body">
+        <h3>05. The Hardshipsk</h3>
+        <span class="medium-tag">Pencil Drawing</span>
+        <p>A reflection of my daily life as an IT student</p>
+      </div>
+    </div>
+
+    <!-- ARTWORK 06 -->
+    <div class="art-card">
+      <div class="img-wrapper">
+        <img src="images/artwork6.jpg" alt="dsadad" />
+      </div>
+      <div class="card-body">
+        <h3>07. The Rupture of Nature</h3>
+        <span class="medium-tag">Pencil Drawing</span>
+        <p>A reflection of the current state of our world, which is devastating.</p>
+      </div>
+    </div>
+
+    <!-- ARTWORK 07 -->
+    <div class="art-card">
+      <div class="img-wrapper">
+        <img src="images/artwork7.jpg" alt="Artwork 7 Title" />
+      </div>
+      <div class="card-body">
+        <h3>07. Indefinity</h3>
+        <span class="medium-tag">Ink & Pen & Non-Objective Art</span>
+        <p>A non-objective art that is made out of pure mindlessness, where I let my hands and mind to glide mindlessly in the canvas</p>
+      </div>
+    </div>
+
+    <!-- ARTWORK 08 -->
+    <div class="art-card">
+      <div class="img-wrapper">
+        <img src="images/art8.jpg" alt="Artwork 8 Title" />
+      </div>
+      <div class="card-body">
+        <h3>08. Title of Eighth Artwork</h3>
+        <span class="medium-tag">Charcoal on Paper</span>
+        <p>A short reflection or description about your process and visual analysis for this piece.</p>
+      </div>
+    </div>
+
+    <!-- ARTWORK 09 -->
+    <div class="art-card">
+      <div class="img-wrapper">
+        <img src="images/art9.jpg" alt="Artwork 9 Title" />
+      </div>
+      <div class="card-body">
+        <h3>09. Title of Ninth Artwork</h3>
+        <span class="medium-tag">Sculpture / 3D Art</span>
+        <p>A short reflection or description about your process and visual analysis for this piece.</p>
+      </div>
+    </div>
+
+    <!-- ARTWORK 10 -->
+    <div class="art-card">
+      <div class="img-wrapper">
+        <img src="images/art10.jpg" alt="Artwork 10 Title" />
+      </div>
+      <div class="card-body">
+        <h3>10. Title of Tenth Artwork</h3>
+        <span class="medium-tag">Photography</span>
+        <p>A short reflection or description about your process and visual analysis for this piece.</p>
+      </div>
+    </div>
+
+    <!-- ARTWORK 11 -->
+    <div class="art-card">
+      <div class="img-wrapper">
+        <img src="images/art11.jpg" alt="Artwork 11 Title" />
+      </div>
+      <div class="card-body">
+        <h3>11. Title of Eleventh Artwork</h3>
+        <span class="medium-tag">Gouache</span>
+        <p>A short reflection or description about your process and visual analysis for this piece.</p>
+      </div>
+    </div>
+
+    <!-- ARTWORK 12 -->
+    <div class="art-card">
+      <div class="img-wrapper">
+        <img src="images/art12.jpg" alt="Artwork 12 Title" />
+      </div>
+      <div class="card-body">
+        <h3>12. Title of Twelfth Artwork</h3>
+        <span class="medium-tag">Poster Design</span>
+        <p>A short reflection or description about your process and visual analysis for this piece.</p>
+      </div>
+    </div>
+
+    <!-- ARTWORK 13 -->
+    <div class="art-card">
+      <div class="img-wrapper">
+        <img src="images/art13.jpg" alt="Artwork 13 Title" />
+      </div>
+      <div class="card-body">
+        <h3>13. Title of Thirteenth Artwork</h3>
+        <span class="medium-tag">Collage</span>
+        <p>A short reflection or description about your process and visual analysis for this piece.</p>
+      </div>
+    </div>
+
+    <!-- ARTWORK 14 -->
+    <div class="art-card">
+      <div class="img-wrapper">
+        <img src="images/art14.jpg" alt="Artwork 14 Title" />
+      </div>
+      <div class="card-body">
+        <h3>14. Title of Fourteenth Artwork</h3>
+        <span class="medium-tag">Digital Painting</span>
+        <p>A short reflection or description about your process and visual analysis for this piece.</p>
+      </div>
+    </div>
+
+    <!-- ARTWORK 15 (THE META-PIECE) -->
+    <div class="art-card special-card">
+      <div class="special-preview">
+        <span class="special-badge">Interactive Digital Medium</span>
+      </div>
+      <div class="card-body">
+        <h3>15. The Living Exhibition</h3>
+        <span class="medium-tag">HTML, CSS & Web Architecture</span>
+        <p>The site itself serves as the final artwork—an interactive digital space designed to contextualize, frame, and house the preceding 14 pieces into a unified visual experience.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Zoom Modal -->
+  <div id="imageModal" class="modal">
+    <span class="modal-close">&times;</span>
+    <img id="modalImg" class="modal-content" alt="Zoomed view" />
+  </div>
+
+  <script>
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImg');
+
+    // Add click event to all card images
+    document.querySelectorAll('.art-card img').forEach(img => {
+      img.addEventListener('click', () => {
+        modal.classList.add('active');
+        modalImg.src = img.src;
+      });
+    });
+
+    // Close modal on click or Esc key
+    modal.addEventListener('click', () => modal.classList.remove('active'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') modal.classList.remove('active');
+    });
+  </script>
+
+</body>
+</html>
