@@ -274,15 +274,132 @@
     .img-wrapper {
       overflow: hidden;
       aspect-ratio: 3 / 2;
-      cursor: zoom-in;
     }
 
     .art-card img {
+      cursor: zoom-in;
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .art-card video {
+      background: var(--ink);
+      display: block;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      object-fit: contain;
+      width: 100%;
+    }
+
+    .img-wrapper.video-player {
+      aspect-ratio: auto;
+      background: var(--ink);
+      overflow: visible;
+    }
+
+    .video-controls {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 0.55rem 0.7rem 0.65rem;
+    }
+
+    .video-toolbar {
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .video-toolbar .play-toggle {
+      font-size: 0.62rem;
+      min-width: 3.7rem;
+      padding: 0.65rem 0.5rem;
+    }
+
+    .video-status {
+      color: var(--accent);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      margin-right: auto;
+      text-transform: uppercase;
+    }
+
+    .video-text-button {
+      background: transparent;
+      border: 0;
+      color: var(--accent);
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      padding: 0.45rem 0.2rem;
+      text-transform: uppercase;
+    }
+
+    .video-text-button:focus-visible,
+    .volume-slider:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .video-timeline {
+      align-items: center;
+      display: grid;
+      gap: 0.55rem;
+      grid-template-columns: 2.2rem minmax(0, 1fr) 2.2rem;
+      padding-top: 0.45rem;
+    }
+
+    .video-timeline span {
+      font-size: 0.65rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .video-timeline span:last-child {
+      text-align: right;
+    }
+
+    .video-timeline .seek-bar {
+      width: 100%;
+    }
+
+    .video-volume {
+      align-items: center;
+      border-top: 1px solid var(--ink);
+      display: flex;
+      gap: 0.65rem;
+      margin-top: 0.35rem;
+      padding-top: 0.35rem;
+    }
+
+    .volume-slider {
+      flex: 0 1 5rem;
+      height: 1rem;
+    }
+
+    .video-player:fullscreen {
+      align-items: stretch;
+      aspect-ratio: auto;
+      background: var(--ink);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      justify-content: center;
+      overflow: auto;
+      width: 100vw;
+    }
+
+    .video-player:fullscreen video {
+      flex: 1;
+      height: 0;
+      min-height: 0;
+    }
+
+    .video-player:fullscreen .video-controls {
+      flex: 0 0 auto;
     }
 
     .img-wrapper:hover img {
@@ -649,24 +766,43 @@
     <!-- ARTWORK 11 -->
     <div class="art-card">
       <div class="img-wrapper">
-        <img src="images/art11.jpg" alt="Artwork 11 Title" />
+        <img src="images/artwork11.png" alt="Life collage" />
       </div>
       <div class="card-body">
-        <h3>Title of Eleventh Artwork</h3>
-        <span class="medium-tag">Gouache</span>
-        <p>A short reflection or description about your process and visual analysis for this piece.</p>
+        <h3>Life Collage</h3>
+        <span class="medium-tag">Mixed Media</span>
+        <p>A collage of me throughout the years that have passed.</p>
       </div>
     </div>
 
     <!-- ARTWORK 12 -->
     <div class="art-card">
-      <div class="img-wrapper">
-        <img src="images/art12.jpg" alt="Artwork 12 Title" />
+      <div class="img-wrapper video-player" id="videoPlayer">
+        <video id="artwork12Video" controls preload="metadata" playsinline aria-label="Video for artwork 12">
+          <source src="images/artwork12.mp4" type="video/mp4" />
+          Your browser does not support HTML video.
+        </video>
+        <div class="video-controls">
+          <div class="video-toolbar">
+            <button class="play-toggle" id="videoPlayToggle" type="button" aria-label="Play artwork 12">
+              <span id="videoPlayLabel" aria-hidden="true">Play</span>
+            </button>
+            <span class="video-status" id="videoStatus" role="status" aria-live="polite">Ready</span>
+            <button class="video-text-button" id="videoMuteToggle" type="button" aria-label="Mute video">Mute</button>
+            <input class="seek-bar volume-slider" id="videoVolume" type="range" min="0" max="1" value="0.8" step="0.05" aria-label="Video volume" />
+            <button class="video-text-button" id="videoFullscreenToggle" type="button" aria-label="Enter fullscreen">Expand</button>
+          </div>
+          <div class="video-timeline">
+            <span id="videoElapsed">0:00</span>
+            <input class="seek-bar" id="videoSeek" type="range" min="0" max="1" value="0" step="0.1" aria-label="Video position" disabled />
+            <span id="videoDuration">0:00</span>
+          </div>
+        </div>
       </div>
       <div class="card-body">
-        <h3>Title of Twelfth Artwork</h3>
-        <span class="medium-tag">Poster Design</span>
-        <p>A short reflection or description about your process and visual analysis for this piece.</p>
+        <h3>Treehome95</h3>
+        <span class="medium-tag">Video Edit</span>
+        <p>An edit of Tyler, The Creator with one of my favorite song of his, Treehome95.</p>
       </div>
     </div>
 
@@ -778,6 +914,114 @@
         galleryAudio.currentTime = Number(seekBar.value);
       }
     });
+
+    const artwork12Video = document.getElementById('artwork12Video');
+    const videoPlayer = document.getElementById('videoPlayer');
+    const videoPlayToggle = document.getElementById('videoPlayToggle');
+    const videoPlayLabel = document.getElementById('videoPlayLabel');
+    const videoStatus = document.getElementById('videoStatus');
+    const videoSeek = document.getElementById('videoSeek');
+    const videoElapsed = document.getElementById('videoElapsed');
+    const videoDuration = document.getElementById('videoDuration');
+    const videoMuteToggle = document.getElementById('videoMuteToggle');
+    const videoVolume = document.getElementById('videoVolume');
+    const videoFullscreenToggle = document.getElementById('videoFullscreenToggle');
+
+    const updateVideoMetadata = () => {
+      if (!Number.isFinite(artwork12Video.duration)) return;
+      videoSeek.max = artwork12Video.duration;
+      videoSeek.disabled = false;
+      videoDuration.textContent = formatAudioTime(artwork12Video.duration);
+    };
+
+    const updateVideoPlaybackState = () => {
+      const isPlaying = !artwork12Video.paused;
+      videoPlayLabel.textContent = isPlaying ? 'Pause' : 'Play';
+      videoPlayToggle.setAttribute('aria-label', `${isPlaying ? 'Pause' : 'Play'} artwork 12`);
+      videoStatus.textContent = artwork12Video.ended
+        ? 'Finished'
+        : !isPlaying
+          ? 'Paused'
+          : artwork12Video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA
+            ? 'Playing'
+            : 'Loading';
+    };
+
+    const updateVideoMuteLabel = () => {
+      videoMuteToggle.textContent = artwork12Video.muted ? 'Unmute' : 'Mute';
+      videoMuteToggle.setAttribute('aria-label', `${artwork12Video.muted ? 'Unmute' : 'Mute'} video`);
+    };
+
+    const updateFullscreenLabel = () => {
+      const isFullscreen = document.fullscreenElement === videoPlayer;
+      videoFullscreenToggle.textContent = isFullscreen ? 'Exit' : 'Expand';
+      videoFullscreenToggle.setAttribute('aria-label', `${isFullscreen ? 'Exit' : 'Enter'} fullscreen`);
+    };
+
+    artwork12Video.volume = Number(videoVolume.value);
+    videoPlayToggle.addEventListener('click', () => {
+      if (artwork12Video.paused) {
+        artwork12Video.play().catch(() => {
+          videoStatus.textContent = 'Unable to play video';
+        });
+      } else {
+        artwork12Video.pause();
+      }
+    });
+
+    videoSeek.addEventListener('input', () => {
+      if (Number.isFinite(artwork12Video.duration)) {
+        artwork12Video.currentTime = Number(videoSeek.value);
+      }
+    });
+
+    videoVolume.addEventListener('input', () => {
+      artwork12Video.volume = Number(videoVolume.value);
+      artwork12Video.muted = artwork12Video.volume === 0;
+      updateVideoMuteLabel();
+    });
+
+    videoMuteToggle.addEventListener('click', () => {
+      artwork12Video.muted = !artwork12Video.muted;
+      if (!artwork12Video.muted && artwork12Video.volume === 0) {
+        artwork12Video.volume = 0.8;
+        videoVolume.value = '0.8';
+      }
+      updateVideoMuteLabel();
+    });
+
+    videoFullscreenToggle.addEventListener('click', () => {
+      if (document.fullscreenElement === videoPlayer) {
+        document.exitFullscreen().catch(() => {
+          videoStatus.textContent = 'Unable to exit fullscreen';
+        });
+      } else if (videoPlayer.requestFullscreen) {
+        videoPlayer.requestFullscreen().catch(() => {
+          videoStatus.textContent = 'Fullscreen unavailable';
+        });
+      } else {
+        videoStatus.textContent = 'Fullscreen unavailable';
+      }
+    });
+
+    artwork12Video.addEventListener('loadedmetadata', updateVideoMetadata);
+    if (Number.isFinite(artwork12Video.duration)) updateVideoMetadata();
+    artwork12Video.addEventListener('timeupdate', () => {
+      videoSeek.value = artwork12Video.currentTime;
+      videoElapsed.textContent = formatAudioTime(artwork12Video.currentTime);
+    });
+    artwork12Video.addEventListener('play', updateVideoPlaybackState);
+    artwork12Video.addEventListener('playing', updateVideoPlaybackState);
+    artwork12Video.addEventListener('pause', updateVideoPlaybackState);
+    artwork12Video.addEventListener('ended', updateVideoPlaybackState);
+    artwork12Video.addEventListener('error', () => {
+      videoStatus.textContent = 'Video unavailable';
+      videoPlayToggle.disabled = true;
+      videoSeek.disabled = true;
+    });
+    artwork12Video.controls = false;
+    videoMuteToggle.textContent = 'Mute';
+    document.addEventListener('fullscreenchange', updateFullscreenLabel);
 
     const showImageFallback = (img) => {
       const wrapper = img.closest('.img-wrapper');
