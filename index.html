@@ -11,6 +11,10 @@
       --accent: #bd4d35;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -473,10 +477,33 @@
 
     .special-preview {
       aspect-ratio: 3 / 2;
+      background: transparent;
+      border: 1px solid var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid var(--accent);
+      overflow: hidden;
+      position: relative;
+      transition: background-color 0.35s ease;
+    }
+
+    .special-card {
+      color: inherit;
+      display: block;
+      text-decoration: none;
+    }
+
+    .special-preview::before {
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      border-radius: 50%;
+      content: "";
+      height: 72%;
+      left: 50%;
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.82) rotate(-12deg);
+      transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+      width: 62%;
     }
 
     .special-badge {
@@ -485,7 +512,53 @@
       font-style: italic;
       letter-spacing: -0.04em;
       padding: 1rem;
+      position: relative;
       text-transform: uppercase;
+      transition: transform 0.35s ease;
+    }
+
+    .special-badge span {
+      display: inline-block;
+      font-style: normal;
+      transition: transform 0.35s ease;
+    }
+
+    .special-card:hover .special-preview,
+    .special-card:focus-visible .special-preview {
+      background-color: color-mix(in srgb, var(--accent) 8%, transparent);
+    }
+
+    .special-card:hover .special-preview::before,
+    .special-card:focus-visible .special-preview::before {
+      transform: translate(-50%, -50%) scale(1.08) rotate(12deg);
+    }
+
+    .special-card:hover .special-badge,
+    .special-card:focus-visible .special-badge {
+      transform: translateY(-0.2rem);
+    }
+
+    .special-card:hover .special-badge span,
+    .special-card:focus-visible .special-badge span {
+      transform: translateY(-0.3rem);
+    }
+
+    .special-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 6px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .special-preview,
+      .special-preview::before,
+      .special-badge,
+      .special-badge span {
+        transition: none;
+      }
     }
 
     .modal {
@@ -594,26 +667,24 @@
     }
   </style>
 </head>
-<body>
+<body id="top">
 
   <header>
     <div class="masthead-line">
-      <span>Visual arts / portfolio</span>
-      <span>Selected works · 01—15</span>
+      <span>Reading Visual Arts | ARTFOLIO</span>
     </div>
     <div class="masthead-content">
       <h1>Jerryme Cyrus<br><em>San Diego</em></h1>
       <p class="masthead-intro">A collection of images, ideas, and small experiments in seeing the everyday differently.</p>
     </div>
     <div class="gallery-label">
-      <span>Works &amp; observations</span>
       <span>Click an image to enlarge</span>
     </div>
     <section class="listening-room" aria-labelledby="soundtrackTitle">
       <div class="listening-note">
         <span class="listening-kicker">Listening room · soundtrack</span>
         <h2 id="soundtrackTitle"><cite>15 Step</cite> <span>— Radiohead</span></h2>
-        <p>I chose “15 Step” because this project gathers fifteen pieces, and the title gives the collection a quiet structural echo. Its restless, shifting rhythm feels like moving from one work to the next, turning this art dump into a small journey through the things I noticed, tried, and made.</p>
+        <p>I chose “15 Step” because my Artfolio consists of 15 artworks... And I think it correlates to that. It is one of my favorite songs too, and I think it is nice to put a little ambience to my mini-museum site! :)</p>
       </div>
       <div class="audio-player">
         <audio id="galleryAudio" preload="metadata">
@@ -809,38 +880,38 @@
     <!-- ARTWORK 13 -->
     <div class="art-card">
       <div class="img-wrapper">
-        <img src="images/art13.jpg" alt="Artwork 13 Title" />
+        <img src="images/artwork13.jpg" alt="Morning Shine" />
       </div>
       <div class="card-body">
-        <h3>Title of Thirteenth Artwork</h3>
-        <span class="medium-tag">Collage</span>
-        <p>A short reflection or description about your process and visual analysis for this piece.</p>
+        <h3>Morning Shine</h3>
+        <span class="medium-tag">Photo</span>
+        <p>A photo of the sun facing our window early at the morning, precisely 5:30AM.</p>
       </div>
     </div>
 
     <!-- ARTWORK 14 -->
     <div class="art-card">
       <div class="img-wrapper">
-        <img src="images/art14.jpg" alt="Artwork 14 Title" />
+        <img src="images/artwork14.jpg" alt="Osamason Poster" />
       </div>
       <div class="card-body">
-        <h3>Title of Fourteenth Artwork</h3>
-        <span class="medium-tag">Digital Painting</span>
-        <p>A short reflection or description about your process and visual analysis for this piece.</p>
+        <h3>Nocturnal</h3>
+        <span class="medium-tag">Digital Poster</span>
+        <p>A digital poster I made for the artist I've been listening to for a couple of weeks.</p>
       </div>
     </div>
 
     <!-- ARTWORK 15 (THE META-PIECE) -->
-    <div class="art-card special-card">
+    <a class="art-card special-card" href="#top" aria-label="Return to the top of the page">
       <div class="special-preview">
-        <span class="special-badge">Interactive Digital Medium</span>
+        <span class="special-badge">Back to the beginning <span aria-hidden="true">↑</span></span>
       </div>
       <div class="card-body">
         <h3>The Living Exhibition</h3>
         <span class="medium-tag">HTML, CSS & Web Architecture</span>
         <p>The site itself serves as the final artwork—an interactive digital space designed to contextualize, frame, and house the preceding 14 pieces into a unified visual experience.</p>
       </div>
-    </div>
+    </a>
   </main>
 
   <!-- Zoom Modal -->
